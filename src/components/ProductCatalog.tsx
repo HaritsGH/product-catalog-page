@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ProductCard from "./ProductCard";
 
 const ProductCatalog = ({data, products}: {data: any, products: any}) => {
@@ -11,6 +11,14 @@ const ProductCatalog = ({data, products}: {data: any, products: any}) => {
   const [category, setCategory] = useState<string>(params.get("category") ?? "");
   const [subcategory, setSubcategory] = useState<string>(params.get("subcategory") ?? "");
   const [brand, setBrand] = useState<string>(params.get("brand") ?? "");
+
+  const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 700);
+  }, []);
 
   const handleCategory = (e:React.ChangeEvent<HTMLSelectElement>) => {
     setCategory(e.target.value);
@@ -86,9 +94,16 @@ const ProductCatalog = ({data, products}: {data: any, products: any}) => {
       </div>
 
       <section className="grid grid-cols-4 gap-4">
-      {products.map((product:any) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+      {loading ? (
+        <div className="col-span-4 text-center py-8">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Loading products...</p>
+        </div>
+      ) : (
+        products.map((product:any) => (
+          <ProductCard key={product.id} product={product} />
+        ))
+      )}
       </section>
     
   </div>
